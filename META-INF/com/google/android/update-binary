@@ -1,0 +1,27 @@
+#!/sbin/sh
+##########################################################################################
+# Magisk Module Installer
+# 兼容旧版 Magisk / Recovery 刷机
+##########################################################################################
+
+umask 022
+
+OUTFD=$2
+ZIPFILE=$3
+
+mount /data 2>/dev/null
+
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+  . /data/adb/magisk/util_functions.sh
+  install_module
+elif [ -f /data/adb/ksu/bin/ksu ]; then
+  echo "! KernelSU 环境，请通过 KernelSU 管理器安装本模块"
+  exit 1
+else
+  echo "! 无法识别 root 环境，请通过 Magisk / KernelSU 管理器刷入"
+  exit 1
+fi
+
+##########################################################################################
+# 结束
+##########################################################################################
