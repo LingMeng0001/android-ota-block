@@ -1,0 +1,6 @@
+id=iqoo_ota_block
+name=iQOO15 system update disabled
+version=v1.0
+versionCode=10
+author=LM
+description=屏蔽 iQOO/vivo 系统更新。三级防护：①禁用系统更新组件，使更新入口失效；②按 UID 封禁网络出站，彻底断开 OTA 服务器连接；③后台守护，被系统自恢复后 60 秒内自动压回。仅作用于系统更新相关组件，不影响其他应用与开机流程，可完整卸载还原。适配 KernelSU / Magisk。
